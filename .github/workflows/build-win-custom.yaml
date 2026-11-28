@@ -9,6 +9,6 @@ jobs:
   build_windows:
     uses: ./.github/workflows/windows-build-clang.yaml
     with:
-      cmakePreset: "Release-windows-clang"
-      cachePrefix: "v033-triggers"
+      cmakePreset: "Release-windows-clang-static"
+      cachePrefix: "v033-triggers-static"
       uploadArtifacts: true
