@@ -184,9 +184,10 @@ void GameController::process_event(const SDL_Event& event,
           if (m_settings->enable_pressure_sensitivity && m_has_pressure_sensitive_buttons) {
             data->pressure_data.at(pressure_index) = normalize_axes_value_drift_compensated(
                 m_settings->pressure_scale * event.gaxis.value);
-          } else {
-            data->pressure_data.at(pressure_index) = event.gaxis.value > 1638 ? 255 : 0;
-          }
+       } else {
+         int raw = event.gaxis.value;
+         data->pressure_data.at(pressure_index) = raw <= 0 ? 0 : (raw >= 32767 ? 255 : (raw * 255) / 32767);
+       }
         }
       }
     }
