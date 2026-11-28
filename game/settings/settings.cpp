@@ -23,7 +23,7 @@ void to_json(json& j, const DebugSettings& obj) {
 
 void from_json(const json& j, DebugSettings& obj) {
   json_deserialize_if_exists(version);
-  json_deserialize_if_exists(show_imgui);
+  obj.show_imgui = false;
   json_deserialize_if_exists(imgui_font_scale);
   json_deserialize_if_exists(monospaced_font);
   json_deserialize_if_exists(alternate_style);
