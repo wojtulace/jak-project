@@ -1,0 +1,14 @@
+name: Build Custom Windows gk.exe
+
+on:
+  push:
+    branches:
+      - v0.3.3-triggers
+
+jobs:
+  build_windows:
+    uses: ./.github/workflows/windows-build-clang.yaml
+    with:
+      cmakePreset: "Release-windows-clang"
+      cachePrefix: "v033-triggers"
+      uploadArtifacts: true
